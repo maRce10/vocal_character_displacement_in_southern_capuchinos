@@ -43,10 +43,15 @@
 .ms-figure .btn {
     color: #408AB4;
     border-color: #408AB4;
-    margin: 0 0.25rem;
 }
 
-.ms-figure .btn:hover {
+.ms-figure .btn:hover,
+.ms-figure .btn.show {
+    color: #ffffff;
+    background-color: #408AB4;
+}
+
+.ms-figure .dropdown-item:hover {
     color: #ffffff;
     background-color: #408AB4;
 }
