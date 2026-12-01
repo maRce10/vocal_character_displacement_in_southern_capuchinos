@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/3_population_shifts.html</loc>
-    <lastmod>2026-10-19T23:41:18.521Z</lastmod>
-  </url>
-  <url>
-    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/1_population_structure.html</loc>
-    <lastmod>2026-10-19T23:41:18.521Z</lastmod>
-  </url>
-  <url>
-    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/index.html</loc>
-    <lastmod>2026-10-19T23:41:18.484Z</lastmod>
-  </url>
-  <url>
-    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/0_data_preparation.html</loc>
-    <lastmod>2026-10-19T23:41:18.520Z</lastmod>
+    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/4_manuscript_figures.html</loc>
+    <lastmod>2026-12-01T16:20:13.231Z</lastmod>
   </url>
   <url>
     <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/2_sympatry_and_heterospecific_distances.html</loc>
-    <lastmod>2026-10-19T23:41:18.521Z</lastmod>
+    <lastmod>2026-12-01T16:20:13.231Z</lastmod>
+  </url>
+  <url>
+    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/0_data_preparation.html</loc>
+    <lastmod>2026-12-01T16:20:13.231Z</lastmod>
+  </url>
+  <url>
+    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/index.html</loc>
+    <lastmod>2026-12-01T16:20:13.172Z</lastmod>
+  </url>
+  <url>
+    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/1_population_structure.html</loc>
+    <lastmod>2026-12-01T16:20:13.231Z</lastmod>
+  </url>
+  <url>
+    <loc>https://marce10.github.io/vocal_character_displacement_in_southern_capuchinos/scripts/3_population_shifts.html</loc>
+    <lastmod>2026-12-01T16:20:13.231Z</lastmod>
   </url>
 </urlset>
