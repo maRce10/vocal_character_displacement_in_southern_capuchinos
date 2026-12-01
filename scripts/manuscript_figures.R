@@ -104,6 +104,19 @@ clean_feature <- function(x) {
   x
 }
 
+# display names of the responses (same order as feature_order)
+feature_lab <- c(
+  elm_pca      = "element structure (PCA)",
+  song_pca     = "song structure (PCA)",
+  meanpeakf    = "peak frequency",
+  numelms      = "# of elements",
+  songduration = "song duration",
+  songrate     = "singing rate",
+  gapduration  = "gap duration",
+  freqrange    = "frequency range",
+  mst          = "element diversity (mst)"
+)
+
 # ---- Figure 3 and Supplementary Figures 3-4: PCAs ----------------------------
 
 elm_vars <- c(
@@ -251,18 +264,12 @@ for (n in names(supp_names)) {
 
 posterior_halfeye <- function(draws_df, xlab) {
 
-  ci <- do.call(rbind, lapply(split(draws_df$value, draws_df$label), function(v) {
-    q <- quantile(v, c(0.025, 0.975)); data.frame(lower = q[[1]], upper = q[[2]])
-  }))
-  ci$label <- rownames(ci)
-  ci$credible <- ci$lower > 0 | ci$upper < 0
-  draws_df <- merge(draws_df, ci[, c("label", "credible")], by = "label")
   draws_df$label <- factor(draws_df$label, levels = rev(levels_order))
 
-  ggplot(draws_df, aes(x = value, y = label, fill = credible)) +
+  ggplot(draws_df, aes(x = value, y = label)) +
     geom_vline(xintercept = 0, linetype = "dashed", colour = "grey60") +
-    stat_halfeye(.width = 0.95, point_interval = "median_qi", slab_alpha = 0.7) +
-    scale_fill_manual(values = c("TRUE" = "#5FA98A", "FALSE" = "grey70"), guide = "none") +
+    stat_halfeye(.width = 0.95, point_interval = "median_qi", slab_alpha = 0.7,
+                 fill = "#5FA98A") +
     labs(x = xlab, y = NULL)
 }
 
@@ -309,20 +316,18 @@ step1_feature_files <- function(model, song_type) {
 }
 
 plot_feature_effects_ms <- function(tab, xlab) {
-  tab$Feature <- factor(clean_feature(tab$Feature), levels = rev(feature_order))
+  tab$Feature <- factor(feature_lab[clean_feature(tab$Feature)], levels = rev(feature_lab))
   tab$Species <- factor(species_lab[tab$Species], levels = species_lab[c("Hypoxantha", "Ruficollis")])
-  tab$excl <- factor(tab$`UI excludes 0`, levels = c("no", "yes"))
+  col <- viridis::mako(1, begin = 0.4)
 
   ggplot(tab, aes(x = Estimate, y = Feature)) +
     geom_vline(xintercept = 0, linetype = "dashed", colour = "grey60") +
-    geom_errorbarh(aes(xmin = `l-95% UI`, xmax = `u-95% UI`, colour = excl), height = 0, linewidth = 0.8) +
-    geom_point(aes(colour = excl, shape = excl), size = 2.5, stroke = 1) +
+    geom_errorbar(aes(xmin = `l-95% UI`, xmax = `u-95% UI`), width = 0, linewidth = 0.8,
+                  orientation = "y", colour = col) +
+    geom_point(size = 2.5, colour = col) +
     facet_wrap(~ Species, nrow = 1) +
-    scale_colour_manual(values = c(no = "grey55", yes = viridis::mako(1, begin = 0.4)),
-                        name = "95% UI excludes 0", drop = FALSE) +
-    scale_shape_manual(values = c(no = 1, yes = 16), name = "95% UI excludes 0", drop = FALSE) +
     labs(x = xlab, y = NULL) +
-    theme(legend.position = "bottom", strip.text = element_text(face = "italic"),
+    theme(strip.text = element_text(face = "italic"),
           strip.background = element_blank())
 }
 
@@ -387,10 +392,10 @@ for (st in c("simple", "complex")) {
     resp <- clean_feature(deparse(fit$formula$formula[[2]]))
     dr <- as_draws_df(fit, variable = "b_sympatry1")
     rm(fit); invisible(gc(verbose = FALSE))
-    data.frame(value = dr$b_sympatry1, label = resp)
+    data.frame(value = dr$b_sympatry1, label = feature_lab[resp])
   }))
 
-  levels_order <- feature_order
+  levels_order <- unname(feature_lab)
   p <- posterior_halfeye(draws_df, "Sympatry effect (SD)")
   save_pdf(p, paste0("Figure_7_", st, "_songs_sympatry_posteriors"), 5.5, 5)
 }
