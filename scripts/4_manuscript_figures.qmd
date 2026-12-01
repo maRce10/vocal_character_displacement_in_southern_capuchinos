@@ -104,9 +104,16 @@ for (f in intersect(names(fig_titles), ms_figs$figure)) {
 
     cat("::: {.ms-figure}\n\n")
     cat("![", ms_figs$caption[i], "](", png, "){fig-alt=\"", nm, "\"}\n\n", sep = "")
-    cat("[PDF (vector)](", pdf, "){.btn .btn-outline-primary .btn-sm download=\"", nm, ".pdf\"} ",
-        "[PNG (300 dpi)](", png, "){.btn .btn-outline-primary .btn-sm download=\"", nm, ".png\"}\n\n",
-        sep = "")
+    # single download button with a menu for the two formats (Bootstrap dropdown)
+    cat("```{=html}\n",
+        "<div class=\"dropdown ms-download\">\n",
+        "<button class=\"btn btn-outline-primary btn-sm dropdown-toggle\" type=\"button\" ",
+        "data-bs-toggle=\"dropdown\" aria-expanded=\"false\">",
+        "<i class=\"bi bi-download\"></i> Download</button>\n",
+        "<ul class=\"dropdown-menu\">\n",
+        "<li><a class=\"dropdown-item\" href=\"", pdf, "\" download=\"", nm, ".pdf\">PDF (vector)</a></li>\n",
+        "<li><a class=\"dropdown-item\" href=\"", png, "\" download=\"", nm, ".png\">PNG (300 dpi)</a></li>\n",
+        "</ul>\n</div>\n```\n\n", sep = "")
     cat(":::\n\n")
   }
 }
