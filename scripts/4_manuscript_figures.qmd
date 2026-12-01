@@ -1,0 +1,131 @@
+---
+title: "Manuscript figures"
+subtitle: Vocal character displacement in southern capuchinos
+author: <a href="https://marce10.github.io/">Marcelo Araya-Salas</a>
+date: "`r Sys.Date()`"
+toc: true
+toc-depth: 2
+toc-location: left
+number-sections: false
+highlight-style: pygments
+format:
+  html:
+    df-print: kable
+    code-fold: true
+    code-tools: true
+    css: qmd.css
+editor_options:
+  chunk_output_type: console
+---
+
+```{r set root directory}
+#| eval: true
+#| echo: false
+#| warning: false
+
+# install knitr package if not installed
+if (!requireNamespace("knitr", quietly = TRUE)) {
+  install.packages("knitr")
+}
+
+# set working directory
+knitr::opts_knit$set(root.dir = "..")
+```
+
+```{r add link to github repo}
+#| eval: true
+#| output: asis
+#| echo: false
+
+# print link to github repo if any
+if (file.exists("./.git/config")) {
+  config <- readLines("./.git/config")
+  url <- grep("url", config, value = TRUE)
+  url <- gsub("\\turl = |.git$", "", url)
+  if (length(url) > 0)
+    if (nchar(url) > 1)
+      cat("\nSource code and data found at [", url, "](", url, ")", sep = "")
+}
+```
+
+```{r setup style}
+#| message: false
+#| warning: false
+
+# options to customize chunk outputs
+knitr::opts_chunk$set(
+  message = FALSE
+)
+```
+
+<!-- skyblue box -->
+
+::: {.alert .alert-info}
+# Purpose {.unnumbered .unlisted}
+
+-   Gather the figures for the manuscript in one place.
+-   Every panel is a separate file so panels can be assembled and edited in Adobe Illustrator. Each one can be downloaded as a **vector PDF** (editable text and shapes) or a **300 dpi PNG**.
+-   Figures are produced by [`scripts/manuscript_figures.R`](https://github.com/maRce10/vocal_character_displacement_in_southern_capuchinos/blob/master/scripts/manuscript_figures.R) from the PCAs in [Data preparation](0_data_preparation.qmd) and the models fitted in [Step 1](1_population_structure.qmd) and [Step 2](2_sympatry_and_heterospecific_distances.qmd).
+:::
+
+[Download all PDFs (zip)](../output/manuscript_figures/manuscript_figures_pdf.zip){.btn .btn-outline-primary .btn-sm}
+
+```{r make figures}
+#| warning: false
+#| output: false
+
+# fits are read from ./data/processed/fits (not on GitHub); with freeze, the
+# website build reuses the results of the last local render
+source("./scripts/manuscript_figures.R")
+
+```
+
+```{r show figures}
+#| output: asis
+#| echo: false
+
+fig_titles <- c(
+  Figure_3 = "Figure 3. Acoustic space",
+  Figure_4 = "Figure 4. Population structure (PCA-based distance)",
+  Figure_5 = "Figure 5. Population structure by acoustic variable",
+  Figure_6 = "Figure 6. Population-pair contrasts (sympatry model)",
+  Figure_7 = "Figure 7. Sympatry effect by response",
+  Supp_Figure = "Supplementary figures. PCA loadings"
+)
+
+for (f in intersect(names(fig_titles), ms_figs$figure)) {
+
+  cat("\n\n## ", fig_titles[f], "\n\n", sep = "")
+
+  for (i in which(ms_figs$figure == f)) {
+    nm <- ms_figs$name[i]
+    png <- paste0("../output/manuscript_figures/png/", nm, ".png")
+    pdf <- paste0("../output/manuscript_figures/pdf/", nm, ".pdf")
+
+    cat("::: {.ms-figure}\n\n")
+    cat("![", ms_figs$caption[i], "](", png, "){fig-alt=\"", nm, "\"}\n\n", sep = "")
+    cat("[PDF (vector)](", pdf, "){.btn .btn-outline-primary .btn-sm download=\"", nm, ".pdf\"} ",
+        "[PNG (300 dpi)](", png, "){.btn .btn-outline-primary .btn-sm download=\"", nm, ".png\"}\n\n",
+        sep = "")
+    cat(":::\n\n")
+  }
+}
+
+```
+
+<!-- add packages used, system details and versions  -->
+
+::: {.callout-note collapse="true"}
+## Session information {.unnumbered .unlisted}
+
+```{r session info}
+#| echo: false
+
+# if devtools is installed use devtools::session_info()
+if (requireNamespace("devtools", quietly = TRUE)) {
+  devtools::session_info()
+} else {
+  sessionInfo()
+}
+```
+:::

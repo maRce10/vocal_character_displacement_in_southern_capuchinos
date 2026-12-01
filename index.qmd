@@ -111,3 +111,12 @@ Both song types show the same two-feature exception to an otherwise mostly-diver
 ## Reproducibility
 
 All code and data are available in the [GitHub repository](https://github.com/maRce10/vocal_character_displacement_in_southern_capuchinos). See the repository README for the folder structure and for files not hosted on GitHub.
+
+
+---
+
+## Next step
+
+
+- Decide journal
+- Make posterior graphs show first song and element pca results

@@ -7,6 +7,9 @@ project:
     - scripts/1_population_structure.qmd
     - scripts/2_sympatry_and_heterospecific_distances.qmd
     - scripts/3_population_shifts.qmd
+    - scripts/4_manuscript_figures.qmd
+  resources:
+    - "output/manuscript_figures/**"
 
 execute:
   freeze: auto
@@ -30,6 +33,8 @@ website:
         text: 2. Sympatry
       - href: scripts/3_population_shifts.qmd
         text: 3. Population shifts
+      - href: scripts/4_manuscript_figures.qmd
+        text: Manuscript figures
     right:
       - icon: github
         href: https://github.com/maRce10/vocal_character_displacement_in_southern_capuchinos

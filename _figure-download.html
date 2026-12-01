@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("main img").forEach(function (img) {
     var src = img.getAttribute("src");
     if (!src || src.indexOf("data:") === 0) return;
+    // figures on the manuscript-figures page carry their own PDF/PNG buttons
+    if (img.closest(".ms-figure")) return;
 
     var fileName = decodeURIComponent(src.split("/").pop().split("?")[0]);
 
